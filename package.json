@@ -9,8 +9,10 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@pixiv/three-vrm": "3.4.4",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "vite": "^7.1.0"

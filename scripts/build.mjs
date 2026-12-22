@@ -1,3 +1,4 @@
+import './verify-studio.mjs';
 import { build } from 'vite';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,8 +9,8 @@ const temporary = resolve(root, '.prerender');
 const base = process.env.VITE_BASE_PATH || '/kiallo/';
 const site = new URL(base, 'https://kialloofficial.github.io').href;
 const pages = [
-  { lang: 'zh', htmlLang: 'zh-CN', locale: 'zh_CN', path: '', title: '卡尔洛 Kiallo · 创作资产库', description: '卡尔洛 Kiallo 的官方创作资产库：角色基础故事、星光礼服、Q版与日常运动设定、官方头像、参考提示词及二创使用指南。' },
-  { lang: 'en', htmlLang: 'en', locale: 'en_US', path: 'en/', title: 'Kiallo · Creative Asset Archive', description: 'The official Kiallo creative asset archive: character story, starlight dress and chibi reference sheets, everyday sporty look, official avatar, reference prompts and fan-creation guidelines.' }
+  { lang: 'zh', htmlLang: 'zh-CN', locale: 'zh_CN', path: '', title: '卡尔洛 Kiallo · 创作资产库', description: '卡尔洛 Kiallo 的官方创作资产库：角色故事、星光礼服、Q版与日常运动设定、官方头像、VRM 3D 模型、中文声音参考、参考提示词及二创使用指南。' },
+  { lang: 'en', htmlLang: 'en', locale: 'en_US', path: 'en/', title: 'Kiallo · Creative Asset Archive', description: 'The official Kiallo creative asset archive: character story, starlight dress and chibi reference sheets, everyday sporty look, official avatar, 3D VRM model, Mandarin voice samples, reference prompts and fan-creation guidelines.' }
 ];
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -44,7 +45,7 @@ try {
       .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(page.description)}"/>`)
       .replace(/<meta name="prerender-head" content=""\s*\/>/, head)
       .replace('<div id="root"></div>', `<div id="root">${render(page.lang)}</div>`);
-    if (html.includes('prerender-head') || !html.includes('<h1>')) throw new Error(`Static rendering failed: ${page.lang}`);
+    if (html.includes('prerender-head') || !html.includes('<h1>') || !html.includes('id="assets"') || !html.includes('id="studio"') || !html.includes('.vrm"') || !html.includes('hello.mp3')) throw new Error(`Static rendering failed: ${page.lang}`);
     const directory = resolve(root, 'dist', page.path);
     await mkdir(directory, { recursive: true });
     await writeFile(resolve(directory, 'index.html'), html);
